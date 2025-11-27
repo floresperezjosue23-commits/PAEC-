@@ -1,0 +1,3588 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis del Proyecto - Inclusión Educativa</title>
+
+    <style>
+        :root {
+            --azul-institucional: #2C5AA0;
+            --verde-educativo: #4CAF50;
+            --naranja-accesible: #FF9800;
+            --blanco: #FFFFFF;
+            --gris-claro: #F5F5F5;
+            --gris-texto: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--gris-texto);
+            background-color: var(--gris-claro);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Open Sans', sans-serif;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background-color: var(--azul-institucional);
+            color: var(--blanco);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--naranja-accesible);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--blanco);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 90, 160, 0.8), rgba(44, 90, 160, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: var(--blanco);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--naranja-accesible);
+            color: var(--blanco);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e68900;
+        }
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--azul-institucional);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gris-texto);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: var(--azul-institucional);
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            color: var(--verde-educativo);
+            margin-bottom: 1rem;
+        }
+        
+        .barreras-filtros {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filtro-btn {
+            background-color: var(--blanco);
+            border: 2px solid var(--azul-institucional);
+            color: var(--azul-institucional);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filtro-btn.active, .filtro-btn:hover {
+            background-color: var(--azul-institucional);
+            color: var(--blanco);
+        }
+        
+        .barreras-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .barrera-card {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .barrera-tipo {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--naranja-accesible);
+            color: var(--blanco);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            border-bottom-left-radius: 8px;
+        }
+        
+        .barrera-card h3 {
+            margin-top: 0.5rem;
+            color: var(--azul-institucional);
+        }
+
+        .recursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .recurso-card {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .recurso-icon {
+            font-size: 2.5rem;
+            color: var(--verde-educativo);
+            margin-bottom: 1rem;
+        }
+        
+        .testimonios-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+        
+        .testimonios-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonio {
+            flex: 0 0 100%;
+            padding: 0 1rem;
+        }
+        
+        .testimonio-content {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .testimonio-content:before {
+            content: """;
+            font-size: 4rem;
+            color: var(--gris-claro);
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+        }
+        
+        .testimonio-autor {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: var(--azul-institucional);
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .video-card {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .video-title {
+            padding: 1rem;
+            background-color: var(--azul-institucional);
+            color: var(--blanco);
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        footer {
+            background-color: var(--azul-institucional);
+            color: var(--blanco);
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--blanco);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: var(--gris-claro);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--naranja-accesible);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            color: var(--blanco);
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--naranja-accesible);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .db-section {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .db-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--azul-institucional);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .db-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .db-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .db-table th, .db-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .db-table th {
+            background-color: var(--azul-institucional);
+            color: var(--blanco);
+        }
+        
+        .db-table tr:nth-child(even) {
+            background-color: var(--gris-claro);
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--azul-institucional);
+            margin-right: 0.5rem;
+        }
+        
+        .action-btn:hover {
+            color: var(--naranja-accesible);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gris-texto);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .info-cards-container {
+            margin-bottom: 3rem;
+        }
+        
+        .info-main-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-icon {
+            background: var(--azul-institucional);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .info-icon i {
+            font-size: 1.5rem;
+        }
+        
+        .info-content h3 {
+            color: var(--azul-institucional);
+            margin-bottom: 1rem;
+        }
+        
+        .principios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .principio-card {
+            background: var(--blanco);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .principio-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .principio-icon {
+            background: var(--verde-educativo);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        
+        .principio-card h4 {
+            color: var(--azul-institucional);
+            margin-bottom: 0.5rem;
+        }
+        
+        .conceptos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .concepto-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .concepto-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .concepto-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .concepto-header i {
+            background: var(--naranja-accesible);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .concepto-header h3 {
+            color: var(--azul-institucional);
+            margin: 0;
+        }
+        
+        .conceptos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .concepto-card {
+            background: var(--blanco);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .concepto-card h3 {
+            color: var(--azul-institucional);
+            margin-bottom: 1rem;
+        }
+        
+        .btn-modal {
+            background-color: var(--naranja-accesible);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-modal:hover {
+            background-color: #e68900;
+        }
+        
+        .beneficios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .beneficio-category {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gris-claro);
+        }
+        
+        .category-header i {
+            background: var(--verde-educativo);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .category-header h3 {
+            color: var(--azul-institucional);
+            margin: 0;
+        }
+        
+        .beneficios-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .beneficios-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--gris-claro);
+        }
+        
+        .beneficios-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .beneficios-list i {
+            color: var(--verde-educativo);
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+        
+        .tablas-container {
+            margin-top: 2rem;
+        }
+        
+        .tablas-container h3 {
+            color: var(--azul-institucional);
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .info-table th {
+            background-color: var(--azul-institucional);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .info-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--gris-claro);
+        }
+        
+        .info-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .info-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid var(--gris-claro);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-item summary {
+            padding: 1rem 1.5rem;
+            background-color: var(--gris-claro);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--azul-institucional);
+            list-style: none;
+            position: relative;
+        }
+        
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .faq-item summary:after {
+            content: "+";
+            position: absolute;
+            right: 1.5rem;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item[open] summary:after {
+            content: "-";
+        }
+        
+        .faq-content {
+            padding: 1.5rem;
+            background-color: white;
+        }
+        
+        .faq-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .faq-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .video-link {
+            display: block;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .video-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .video-link:hover .video-thumbnail {
+            transform: scale(1.05);
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .play-button i {
+            color: #2C5AA0;
+            font-size: 1.5rem;
+            margin-left: 4px;
+        }
+        
+        .video-link:hover .play-button {
+            background: #2C5AA0;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-link:hover .play-button i {
+            color: white;
+        }
+        
+        .video-description {
+            padding: 1rem;
+            text-align: center;
+            background: #f8f9fa;
+        }
+        
+        .enlaces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .enlace-card {
+            background: var(--blanco);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .enlace-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .enlace-link {
+            display: block;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .enlace-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .enlace-imagen {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .enlace-link:hover .enlace-imagen {
+            transform: scale(1.05);
+        }
+        
+        .enlace-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 90, 160, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .enlace-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .enlace-link:hover .enlace-overlay {
+            opacity: 1;
+        }
+        
+        .enlace-info {
+            padding: 1.5rem;
+        }
+        
+        .enlace-info h3 {
+            color: var(--azul-institucional);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .enlace-info p {
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .close-modal:hover {
+            color: var(--azul-institucional);
+        }
+        
+        .modal h3 {
+            color: var(--azul-institucional);
+            margin-bottom: 1rem;
+        }
+        
+        .evolucion-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 600px;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: var(--blanco);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--azul-institucional);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--blanco);
+            border: 4px solid var(--azul-institucional);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--gris-claro);
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--azul-institucional);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--gris-texto);
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--azul-institucional);
+                flex-direction: column;
+                padding: 1rem 0;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 0.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .db-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .conceptos-grid,
+            .listas-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-table {
+                font-size: 0.9rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 1.5rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+
+
+    </style>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">PAEC - Inclusión Educativa</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+           <nav>
+    <ul id="mainMenu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyecto">El Proyecto</a></li>
+        <li><a href="#informacion-general">Información</a></li>
+        <li><a href="#propuestas">Propuestas para la Inclusión</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#enlaces">Recursos</a></li>
+        <li><a href="#evaluacion">Evaluación</a></li>
+        <li><a href="#base-datos">Base de Datos</a></li>
+    </ul>
+</nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Análisis del Proyecto de Inclusión Educativa</h1>
+            <p>Promoviendo conciencia, respeto e inclusión en la comunidad escolar para superar las barreras del aprendizaje</p>
+            <a href="#proyecto" class="btn">Conoce más</a>
+        </div>
+    </section>
+
+    <section id="proyecto">
+        <div class="container">
+            <h2 class="section-title">El Proyecto PAEC</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Objetivos</h3>
+                    <p>Informar sobre el proyecto PAEC y sus objetivos de promover la inclusión educativa en todos los niveles escolares.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Sensibilización</h3>
+                    <p>Sensibilizar a la comunidad educativa sobre la importancia de la inclusión y el respeto a la diversidad.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Participación</h3>
+                    <p>Fomentar la participación activa de estudiantes, docentes y familias en la construcción de entornos inclusivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="informacion-general" style="background-color: var(--gris-claro);">
+    <div class="container">
+        <h2 class="section-title">Información sobre Inclusión Educativa</h2>
+        
+        <div class="info-cards-container">
+            <div class="info-main-card">
+                <div class="info-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="info-content">
+                    <h3>¿Qué es la Educación Inclusiva?</h3>
+                    <p>La educación inclusiva es un proceso orientado a responder a la diversidad de los estudiantes incrementando su participación y reduciendo la exclusión en la educación. Se basa en el principio de que cada niño/a tiene características, intereses, capacidades y necesidades de aprendizaje distintos.</p>
+                    <p>La verdadera inclusión educativa implica transformar las culturas, políticas y prácticas en las escuelas para que respondan a la diversidad de los estudiantes en sus localidades.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="principios-grid">
+            <div class="principio-card">
+                <div class="principio-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Participación Total</h4>
+                <p>Todos los estudiantes participan en todas las actividades escolares</p>
+            </div>
+            <div class="principio-card">
+                <div class="principio-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h4>Valoración de la Diversidad</h4>
+                <p>Las diferencias se ven como recursos valiosos para el aprendizaje</p>
+            </div>
+            <div class="principio-card">
+                <div class="principio-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h4>Transformación del Sistema</h4>
+                <p>El sistema educativo se adapta a las necesidades de los estudiantes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+  
+    <section id="conceptos-clave" style="background-color: var(--gris-claro);">
+        <div class="container">
+            <h2 class="section-title">Conceptos Clave</h2>
+            
+            <div class="conceptos-grid">
+                <div class="concepto-card">
+                    <h3>Diversidad</h3>
+                    <p>Reconocimiento y valoración de las diferencias individuales...</p>
+                    <button class="btn-modal" data-modal="modal-diversidad">Leer más</button>
+                </div>
+                
+                <div class="concepto-card">
+                    <h3>Equidad</h3>
+                    <p>Proporcionar a cada estudiante lo que necesita para tener éxito...</p>
+                    <button class="btn-modal" data-modal="modal-equidad">Leer más</button>
+                </div>
+                
+                <div class="concepto-card">
+                    <h3>Accesibilidad</h3>
+                    <p>Eliminación de barreras que limitan el aprendizaje y participación...</p>
+                    <button class="btn-modal" data-modal="modal-accesibilidad">Leer más</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+   <section id="beneficios" style="background-color: var(--gris-claro);">
+    <div class="container">
+        <h2 class="section-title">Beneficios de la Educación Inclusiva</h2>
+        <p class="section-subtitle">Impacto positivo en todos los miembros de la comunidad educativa</p>
+        
+        <div class="beneficios-container">
+            <div class="beneficio-category">
+                <div class="category-header">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Para Estudiantes con Discapacidad</h3>
+                </div>
+                <ul class="beneficios-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mayor desarrollo de habilidades sociales y comunicativas</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mejores resultados académicos a largo plazo</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mayor autoestima y sentido de pertenencia</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Preparación para la vida en sociedad diversa</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Acceso a modelos de rol positivos</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="beneficio-category">
+                <div class="category-header">
+                    <i class="fas fa-users"></i>
+                    <h3>Para Estudiantes sin Discapacidad</h3>
+                </div>
+                <ul class="beneficios-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Desarrollo de empatía y comprensión de la diversidad</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Adquisición de valores de respeto y solidaridad</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mejora en habilidades de tutoría y apoyo</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Preparación para vivir en una sociedad inclusiva</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Enriquecimiento de experiencias de aprendizaje</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="beneficio-category">
+                <div class="category-header">
+                    <i class="fas fa-school"></i>
+                    <h3>Para la Comunidad Educativa</h3>
+                </div>
+                <ul class="beneficios-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Creación de ambientes más colaborativos</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Innovación en prácticas pedagógicas</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Fortalecimiento del trabajo en equipo docente</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mayor participación de las familias</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Desarrollo de escuelas más democráticas</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="evolucion" style="background-color: var(--gris-claro);">
+    <div class="container">
+        <h2 class="section-title">Evolución de la Educación Inclusiva</h2>
+        <p class="section-subtitle">Un recorrido histórico por los hitos más importantes en el desarrollo de la educación inclusiva</p>
+        
+        <div class="evolucion-container">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1948</div>
+                        <div class="timeline-title">Declaración Universal de los Derechos Humanos</div>
+                        <p>La ONU proclama que toda persona tiene derecho a la educación, sentando las bases para la educación inclusiva.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1970s</div>
+                        <div class="timeline-title">Movimiento de Normalización</div>
+                        <p>Surge el concepto de "normalización" que promueve que las personas con discapacidad tengan acceso a los mismos patrones de vida que los demás.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1990</div>
+                        <div class="timeline-title">Conferencia Mundial sobre Educación para Todos</div>
+                        <p>En Jomtien, Tailandia, se establece el objetivo de satisfacer las necesidades básicas de aprendizaje de todos los niños, jóvenes y adultos.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1994</div>
+                        <div class="timeline-title">Conferencia de Salamanca</div>
+                        <p>UNESCO organiza la Conferencia Mundial sobre Necesidades Educativas Especiales que establece el principio de inclusión educativa.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2000</div>
+                        <div class="timeline-title">Objetivos de Desarrollo del Milenio</div>
+                        <p>La ONU incluye la educación primaria universal como uno de sus ocho objetivos internacionales de desarrollo.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2006</div>
+                        <div class="timeline-title">Convención sobre los Derechos de las Personas con Discapacidad</div>
+                        <p>La ONU adopta este tratado que reconoce el derecho de las personas con discapacidad a la educación inclusiva.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-title">Objetivos de Desarrollo Sostenible</div>
+                        <p>La ONU establece el ODS 4 que busca garantizar una educación inclusiva, equitativa y de calidad para todos.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-title">Educación Inclusiva en la Era Digital</div>
+                        <p>La pandemia acelera la adopción de tecnologías que pueden facilitar o dificultar la inclusión educativa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <section id="estadisticas" style="background-color: var(--gris-claro);">
+        <div class="container">
+            <h2 class="section-title">Estadísticas sobre Inclusión Educativa</h2>
+            
+            <div class="tablas-container">
+                <h3>Matrícula de Estudiantes con Discapacidad por Nivel Educativo</h3>
+                <table class="info-table">
+                    <thead>
+                        <tr>
+                            <th>Nivel Educativo</th>
+                            <th>Estudiantes con Discapacidad</th>
+                            <th>Porcentaje del Total</th>
+                            <th>Tasa de Inclusión</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Preescolar</td>
+                            <td>45,230</td>
+                            <td>1.2%</td>
+                            <td>78%</td>
+                        </tr>
+                        <tr>
+                            <td>Primaria</td>
+                            <td>189,450</td>
+                            <td>2.1%</td>
+                            <td>82%</td>
+                        </tr>
+                        <tr>
+                            <td>Secundaria</td>
+                            <td>134,780</td>
+                            <td>1.8%</td>
+                            <td>75%</td>
+                        </tr>
+                        <tr>
+                            <td>Bachillerato</td>
+                            <td>67,890</td>
+                            <td>1.1%</td>
+                            <td>65%</td>
+                        </tr>
+                        <tr>
+                            <td>Educación Superior</td>
+                            <td>23,450</td>
+                            <td>0.8%</td>
+                            <td>58%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Tipos de Discapacidad más Comunes en el Ámbito Educativo</h3>
+                <table class="info-table">
+                    <thead>
+                        <tr>
+                            <th>Tipo de Discapacidad</th>
+                            <th>Porcentaje</th>
+                            <th>Necesidades Específicas</th>
+                            <th>Adecuaciones Comunes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Discapacidad Intelectual</td>
+                            <td>32%</td>
+                            <td>Apoyo en procesamiento, ritmo de aprendizaje</td>
+                            <td>Adaptaciones curriculares, tutorías</td>
+                        </tr>
+                        <tr>
+                            <td>Trastorno del Espectro Autista</td>
+                            <td>28%</td>
+                            <td>Comunicación, interacción social, rutinas</td>
+                            <td>Estructuración visual, apoyos comunicativos</td>
+                        </tr>
+                        <tr>
+                            <td>Discapacidad Motora</td>
+                            <td>15%</td>
+                            <td>Accesibilidad física, manipulación de materiales</td>
+                            <td>Accesibilidad arquitectónica, tecnología asistiva</td>
+                        </tr>
+                        <tr>
+                            <td>Discapacidad Visual</td>
+                            <td>12%</td>
+                            <td>Acceso a información visual, orientación</td>
+                            <td>Materiales en braille, software lectores</td>
+                        </tr>
+                        <tr>
+                            <td>Discapacidad Auditiva</td>
+                            <td>8%</td>
+                            <td>Comunicación, acceso a información auditiva</td>
+                            <td>Intérpretes de LSM, subtítulos</td>
+                        </tr>
+                        <tr>
+                            <td>Otros</td>
+                            <td>5%</td>
+                            <td>Variadas según condición específica</td>
+                            <td>Adecuaciones individualizadas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+<section id="propuestas" style="background-color: var(--gris-claro);">
+    <div class="container">
+        <h2 class="section-title">Propuestas para la Inclusión Educativa</h2>
+        <p class="section-subtitle">Estrategias y acciones concretas para promover la inclusión en el ámbito educativo</p>
+        
+        <div class="propuestas-filtros">
+            <button class="filtro-btn active" data-filter="todas">Todas las propuestas</button>
+            <button class="filtro-btn" data-filter="formacion">Formación docente</button>
+            <button class="filtro-btn" data-filter="recursos">Recursos y materiales</button>
+            <button class="filtro-btn" data-filter="infraestructura">Infraestructura</button>
+            <button class="filtro-btn" data-filter="participacion">Participación</button>
+        </div>
+        
+        <div class="propuestas-grid">
+            <!-- Propuesta destacada -->
+            <div class="propuesta-card propuesta-destacada" data-categoria="formacion">
+                <div class="destacada-badge">Propuesta Destacada</div>
+                <div class="propuesta-header">
+                    <div class="propuesta-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Programa de Formación Continua en Educación Inclusiva</h3>
+                </div>
+                <div class="propuesta-body">
+                    <p>Implementar un programa integral de formación continua para docentes en estrategias de educación inclusiva, diseño universal para el aprendizaje y atención a la diversidad.</p>
+                    <ul class="propuesta-acciones">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Desarrollar módulos formativos sobre DUA (Diseño Universal para el Aprendizaje)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Crear comunidades de práctica entre docentes para intercambio de experiencias</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Establecer un sistema de mentoría entre pares</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Implementar talleres prácticos sobre adaptaciones curriculares</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="propuesta-footer">
+                    <span class="propuesta-categoria">Formación docente</span>
+                    <span class="propuesta-estado estado-implementado">En implementación</span>
+                </div>
+            </div>
+            
+            
+            <div class="propuesta-card" data-categoria="recursos">
+                <div class="propuesta-header">
+                    <div class="propuesta-icon">
+                        <i class="fas fa-toolbox"></i>
+                    </div>
+                    <h3>Banco de Recursos Educativos Accesibles</h3>
+                </div>
+                <div class="propuesta-body">
+                    <p>Crear un repositorio digital de recursos educativos accesibles que puedan ser utilizados por docentes para atender a la diversidad en el aula.</p>
+                    <ul class="propuesta-acciones">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Desarrollar materiales en múltiples formatos (texto, audio, video)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Incluir recursos con descripciones alternativas y subtítulos</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Crear guías de adaptación de materiales existentes</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="propuesta-footer">
+                    <span class="propuesta-categoria">Recursos y materiales</span>
+                    <span class="propuesta-estado estado-pendiente">Pendiente de aprobación</span>
+                </div>
+            </div>
+            
+            <div class="propuesta-card" data-categoria="infraestructura">
+                <div class="propuesta-header">
+                    <div class="propuesta-icon">
+                        <i class="fas fa-universal-access"></i>
+                    </div>
+                    <h3>Plan de Accesibilidad Universal en Infraestructura</h3>
+                </div>
+                <div class="propuesta-body">
+                    <p>Desarrollar un plan progresivo para garantizar la accesibilidad universal en todos los espacios educativos, eliminando barreras arquitectónicas y sensoriales.</p>
+                    <ul class="propuesta-acciones">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Realizar auditorías de accesibilidad en centros educativos</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Instalar rampas, barandillas y señalética táctil</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Adaptar baños y espacios comunes</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Garantizar rutas accesibles dentro de los planteles</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="propuesta-footer">
+                    <span class="propuesta-categoria">Infraestructura</span>
+                    <span class="propuesta-estado estado-pendiente">Pendiente de aprobación</span>
+                </div>
+            </div>
+            
+            <div class="propuesta-card" data-categoria="participacion">
+                <div class="propuesta-header">
+                    <div class="propuesta-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Protocolo de Participación Estudiantil Inclusiva</h3>
+                </div>
+                <div class="propuesta-body">
+                    <p>Establecer protocolos y mecanismos que garanticen la participación activa de todos los estudiantes, incluyendo aquellos con discapacidad, en la vida escolar.</p>
+                    <ul class="propuesta-acciones">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Crear comités estudiantiles inclusivos</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Implementar sistemas de comunicación aumentativa</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Garantizar participación en actividades extracurriculares</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="propuesta-footer">
+                    <span class="propuesta-categoria">Participación</span>
+                    <span class="propuesta-estado estado-pendiente">Pendiente de aprobación</span>
+                </div>
+            </div>
+            
+            <div class="propuesta-card" data-categoria="formacion">
+                <div class="propuesta-header">
+                    <div class="propuesta-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Programa de Sensibilización y Concienciación</h3>
+                </div>
+                <div class="propuesta-body">
+                    <p>Desarrollar campañas y actividades de sensibilización dirigidas a toda la comunidad educativa para promover una cultura de inclusión y respeto a la diversidad.</p>
+                    <ul class="propuesta-acciones">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Realizar talleres vivenciales sobre diversidad</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Organizar jornadas de convivencia inclusiva</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Crear material audiovisual con testimonios</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="propuesta-footer">
+                    <span class="propuesta-categoria">Formación docente</span>
+                   <span class="propuesta-estado estado-pendiente">Pendiente de aprobación</span>
+                </div>
+            </div>
+            
+            <div class="propuesta-card" data-categoria="recursos">
+                <div class="propuesta-header">
+                    <div class="propuesta-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Tecnologías Asistivas en el Aula</h3>
+                </div>
+                <div class="propuesta-body">
+                    <p>Dotar a los centros educativos de tecnologías asistivas y software especializado para apoyar el aprendizaje de estudiantes con diferentes necesidades.</p>
+                    <ul class="propuesta-acciones">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Adquirir software de lectores de pantalla</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Implementar sistemas de comunicación alternativa</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Proveer dispositivos de acceso adaptado</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="propuesta-footer">
+                    <span class="propuesta-categoria">Recursos y materiales</span>
+                    <span class="propuesta-estado estado-pendiente">Pendiente de aprobación</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .propuestas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    
+    .propuesta-card {
+        background: var(--blanco);
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .propuesta-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .propuesta-header {
+        padding: 1.5rem;
+        background-color: var(--azul-institucional);
+        color: var(--blanco);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .propuesta-icon {
+        background: var(--blanco);
+        color: var(--azul-institucional);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    
+    .propuesta-icon i {
+        font-size: 1.5rem;
+    }
+    
+    .propuesta-header h3 {
+        color: var(--blanco);
+        margin: 0;
+        font-size: 1.3rem;
+    }
+    
+    .propuesta-body {
+        padding: 1.5rem;
+        flex-grow: 1;
+    }
+    
+    .propuesta-body p {
+        margin-bottom: 1rem;
+    }
+    
+    .propuesta-acciones {
+        list-style: none;
+        margin-top: 1.5rem;
+    }
+    
+    .propuesta-acciones li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--gris-claro);
+    }
+    
+    .propuesta-acciones li:last-child {
+        border-bottom: none;
+    }
+    
+    .propuesta-acciones i {
+        color: var(--verde-educativo);
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+    }
+    
+    .propuesta-footer {
+        padding: 1rem 1.5rem;
+        background-color: var(--gris-claro);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .propuesta-categoria {
+        background-color: var(--naranja-accesible);
+        color: var(--blanco);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    
+    .propuesta-estado {
+        font-size: 0.9rem;
+        color: var(--gris-texto);
+    }
+    
+    .estado-pendiente {
+        color: #FF9800;
+    }
+    
+    .estado-implementado {
+        color: #4CAF50;
+    }
+    
+    .estado-planificacion {
+        color: #2196F3;
+    }
+    
+    .propuestas-filtros {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .filtro-btn {
+        background-color: var(--blanco);
+        border: 2px solid var(--azul-institucional);
+        color: var(--azul-institucional);
+        padding: 0.5rem 1rem;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+    
+    .filtro-btn.active, .filtro-btn:hover {
+        background-color: var(--azul-institucional);
+        color: var(--blanco);
+    }
+    
+    .propuesta-destacada {
+        grid-column: 1 / -1;
+        border: 3px solid var(--naranja-accesible);
+    }
+    
+    .propuesta-destacada .propuesta-header {
+        background-color: var(--naranja-accesible);
+    }
+    
+    .destacada-badge {
+        background-color: var(--naranja-accesible);
+        color: var(--blanco);
+        padding: 0.5rem 1rem;
+        border-radius: 0 0 8px 8px;
+        text-align: center;
+        font-weight: bold;
+        align-self: flex-end;
+        margin-top: -1px;
+    }
+    
+    .propuesta-card.hidden {
+        display: none !important;
+    }
+    
+    @media (max-width: 768px) {
+        .propuestas-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .propuesta-destacada {
+            grid-column: 1;
+        }
+    }
+</style>
+
+<script>
+    // Filtros de propuestas - VERSIÓN CORREGIDA
+    document.addEventListener('DOMContentLoaded', function() {
+        const filtroBtns = document.querySelectorAll('.filtro-btn');
+        const propuestaCards = document.querySelectorAll('.propuesta-card');
+        
+        filtroBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                filtroBtns.forEach(b => b.classList.remove('active'));
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                propuestaCards.forEach(card => {
+                    if (filter === 'todas' || card.getAttribute('data-categoria') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+        
+        // Animación de aparición de las tarjetas
+        const cards = document.querySelectorAll('.propuesta-card');
+        
+        cards.forEach((card, index) => {
+            // Retraso escalonado para la animación
+            setTimeout(() => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                // Forzar reflow
+                card.offsetHeight;
+                
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    });
+</script>
+
+ 
+    <section id="preguntas-frecuentes" style="background-color: var(--gris-claro);">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes sobre Inclusión Educativa</h2>
+            
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary>¿Cuál es la diferencia entre integración e inclusión educativa?</summary>
+                    <div class="faq-content">
+                        <p>La <strong>integración</strong> se refiere a incorporar a estudiantes con discapacidad en el sistema educativo regular, pero esperando que se adapten al sistema existente. La <strong>inclusión</strong>, en cambio, implica transformar el sistema educativo para que responda a las necesidades de todos los estudiantes, reconociendo y valorando la diversidad.</p>
+                        <p>Mientras la integración se centra en el estudiante que debe "adaptarse", la inclusión se centra en el sistema que debe transformarse para acoger a todos.</p>
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>¿Qué son las adecuaciones curriculares?</summary>
+                    <div class="faq-content">
+                        <p>Las adecuaciones curriculares son modificaciones que se realizan en los elementos del currículo (objetivos, contenidos, metodología, evaluación) para responder a las necesidades específicas de los estudiantes, manteniendo la esencia de los aprendizajes esperados.</p>
+                        <p>Existen diferentes tipos de adecuaciones:</p>
+                        <ul>
+                            <li><strong>De acceso:</strong> Modificaciones en espacios, materiales o comunicación</li>
+                            <li><strong>No significativas:</strong> Cambios en metodología o temporalización</li>
+                            <li><strong>Significativas:</strong> Modificaciones en objetivos y contenidos</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>¿Cómo pueden los docentes promover la inclusión en el aula?</summary>
+                    <div class="faq-content">
+                        <p>Los docentes pueden promover la inclusión mediante:</p>
+                        <ul>
+                            <li>Diseño Universal para el Aprendizaje (DUA) en la planificación</li>
+                            <li>Estrategias de agrupamiento flexibles y colaborativas</li>
+                            <li>Uso de múltiples formas de representación, acción y expresión</li>
+                            <li>Evaluación diversificada y formativa</li>
+                            <li>Creación de un clima emocional positivo y seguro</li>
+                            <li>Trabajo colaborativo con familias y especialistas</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>¿Qué papel juegan las familias en la educación inclusiva?</summary>
+                    <div class="faq-content">
+                        <p>Las familias son agentes fundamentales en el proceso de inclusión educativa:</p>
+                        <ul>
+                            <li>Conocen mejor las fortalezas y necesidades de sus hijos</li>
+                            <li>Pueden colaborar en la definición de adecuaciones y apoyos</li>
+                            <li>Son aliadas en la generalización de aprendizajes</li>
+                            <li>Pueden participar en la toma de decisiones educativas</li>
+                            <li>Contribuyen a crear redes de apoyo comunitarias</li>
+                        </ul>
+                        <p>La colaboración familia-escuela es esencial para el éxito de los procesos inclusivos.</p>
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>¿Qué recursos y apoyos existen para las escuelas inclusivas?</summary>
+                    <div class="faq-content">
+                        <p>Las escuelas pueden acceder a diversos recursos y apoyos:</p>
+                        <ul>
+                            <li><strong>Humanos:</strong> Maestros de apoyo, especialistas, asesores</li>
+                            <li><strong>Materiales:</strong> Tecnología asistiva, materiales adaptados</li>
+                            <li><strong>Curriculares:</strong> Guías, protocolos, programas de formación</li>
+                            <li><strong>Estructurales:</strong> Adecuaciones arquitectónicas, mobiliario adaptado</li>
+                            <li><strong>Financieros:</strong> Fondos específicos, becas, apoyos económicos</li>
+                        </ul>
+                        <p>La efectividad de estos recursos depende de su uso coordinado y coherente con el proyecto educativo de la escuela.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿Cómo afecta la inclusión educativa al rendimiento académico?</summary>
+                    <div class="faq-content">
+                        <p>Contrario a lo que se podría pensar, la inclusión educativa bien implementada mejora el rendimiento académico de todos los estudiantes:</p>
+                        <ul>
+                            <li>Los estudiantes con discapacidad muestran mejoras significativas en sus logros académicos</li>
+                            <li>Los estudiantes sin discapacidad desarrollan mejores habilidades de pensamiento crítico</li>
+                            <li>Se fomenta el aprendizaje colaborativo y el apoyo mutuo</li>
+                            <li>Los docentes desarrollan estrategias pedagógicas más efectivas</li>
+                            <li>Mejora el clima escolar y la motivación para aprender</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿Qué es el Diseño Universal para el Aprendizaje (DUA)?</summary>
+                    <div class="faq-content">
+                        <p>El Diseño Universal para el Aprendizaje es un marco educativo que busca eliminar barreras en el aprendizaje mediante la provisión de múltiples medios de:</p>
+                        <ul>
+                            <li><strong>Representación:</strong> Presentar la información de diferentes maneras</li>
+                            <li><strong>Acción y Expresión:</strong> Permitir diferentes formas de demostrar lo aprendido</li>
+                            <li><strong>Compromiso:</strong> Estimular el interés y la motivación de diversos modos</li>
+                        </ul>
+                        <p>El DUA beneficia a todos los estudiantes, no solo a aquellos con necesidades educativas específicas.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+<section id="flip-cards" style="background-color: var(--gris-claro);">
+    <div class="container">
+        <h2 class="section-title">Flip Cards Educativas</h2>
+        <p class="section-subtitle">Haz clic en las tarjetas para descubrir más información sobre cada concepto</p>
+        
+        <div class="flip-cards-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="flip-card-icon">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <h3>Inclusión</h3>
+                        <p>Haz clic para conocer más</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Inclusión Educativa</h3>
+                        <p>La inclusión educativa busca transformar los sistemas educativos para responder a las necesidades de todos los estudiantes.</p>
+                        <div class="flip-card-features">
+                            <span class="feature-item">Valoración de la diversidad</span>
+                            <span class="feature-item">Participación total</span>
+                            <span class="feature-item">Adaptación del sistema</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="flip-card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Equidad</h3>
+                        <p>Haz clic para conocer más</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Equidad Educativa</h3>
+                        <p>Proporcionar a cada estudiante los recursos y apoyos que necesita para tener éxito.</p>
+                        <div class="flip-card-features">
+                            <span class="feature-item">Justicia distributiva</span>
+                            <span class="feature-item">Recursos diferenciados</span>
+                            <span class="feature-item">Oportunidades reales</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="flip-card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Diversidad</h3>
+                        <p>Haz clic para conocer más</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Diversidad en Educación</h3>
+                        <p>Diferencias individuales entre estudiantes que enriquecen el proceso educativo.</p>
+                        <div class="flip-card-features">
+                            <span class="feature-item">Diferencias individuales</span>
+                            <span class="feature-item">Pluralidad cultural</span>
+                            <span class="feature-item">Enfoque multicultural</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="flip-card-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>DUA</h3>
+                        <p>Haz clic para conocer más</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Diseño Universal para el Aprendizaje</h3>
+                        <p>Marco educativo que busca eliminar barreras mediante múltiples medios.</p>
+                        <div class="flip-card-features">
+                            <span class="feature-item">Múltiples representaciones</span>
+                            <span class="feature-item">Múltiples acciones</span>
+                            <span class="feature-item">Múltiples compromisos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="flip-card-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3>Adecuaciones</h3>
+                        <p>Haz clic para conocer más</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Adecuaciones Curriculares</h3>
+                        <p>Modificaciones en el currículo para responder a necesidades específicas.</p>
+                        <div class="flip-card-features">
+                            <span class="feature-item">De acceso</span>
+                            <span class="feature-item">No significativas</span>
+                            <span class="feature-item">Significativas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="flip-card-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Participación</h3>
+                        <p>Haz clic para conocer más</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Participación Activa</h3>
+                        <p>Garantizar que todos participen plenamente en actividades educativas.</p>
+                        <div class="flip-card-features">
+                            <span class="feature-item">Involucramiento total</span>
+                            <span class="feature-item">Voz y voto</span>
+                            <span class="feature-item">Corresponsabilidad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .flip-cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+        perspective: 1000px;
+    }
+    
+    .flip-card {
+        background-color: transparent;
+        height: 320px;
+        perspective: 1000px;
+    }
+    
+    .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        border-radius: 12px;
+    }
+    
+    .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+    }
+    
+    .flip-card-front, .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 12px;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .flip-card-front {
+        background-color: var(--azul-institucional);
+        color: var(--blanco);
+    }
+    
+    .flip-card-back {
+        background-color: var(--blanco);
+        color: var(--gris-texto);
+        transform: rotateY(180deg);
+        text-align: center;
+        justify-content: space-between;
+    }
+    
+    .flip-card-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        color: var(--blanco);
+    }
+    
+    .flip-card-front h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--blanco);
+    }
+    
+    .flip-card-back h3 {
+        color: var(--azul-institucional);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+    }
+    
+    .flip-card-back p {
+        margin-bottom: 1rem;
+        line-height: 1.4;
+        font-size: 0.95rem;
+    }
+    
+    .flip-card-features {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    
+    .feature-item {
+        background-color: var(--gris-claro);
+        padding: 0.6rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        color: var(--gris-texto);
+        border-left: 4px solid var(--verde-educativo);
+    }
+    
+    @media (max-width: 768px) {
+        .flip-cards-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .flip-card {
+            height: 280px;
+        }
+    }
+</style>
+
+    <section id="barreras" style="background-color: var(--gris-claro);">
+        <div class="container">
+            <h2 class="section-title">Barreras del Aprendizaje</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Identifica y comprende las diferentes barreras que pueden afectar el proceso de aprendizaje</p>
+            
+            <div class="barreras-filtros">
+                <button class="filtro-btn active" data-filter="todas">Todas</button>
+                <button class="filtro-btn" data-filter="actitudinal">Actitudinales</button>
+                <button class="filtro-btn" data-filter="pedagogica">Pedagógicas</button>
+                <button class="filtro-btn" data-filter="arquitectonica">Arquitectónicas</button>
+                <button class="filtro-btn" data-filter="comunicacional">Comunicacionales</button>
+            </div>
+            
+            <div class="barreras-grid">
+                <div class="barrera-card" data-categoria="actitudinal">
+                    <span class="barrera-tipo">Actitudinal</span>
+                    <h3>Estereotipos y Prejuicios</h3>
+                    <p>Creencias preconcebidas sobre las capacidades de estudiantes con necesidades educativas diferentes.</p>
+                </div>
+                <div class="barrera-card" data-categoria="pedagogica">
+                    <span class="barrera-tipo">Pedagógica</span>
+                    <h3>Métodos de Enseñanza Rígidos</h3>
+                    <p>Enfoques pedagógicos que no consideran las diferentes formas de aprender y los ritmos individuales.</p>
+                </div>
+                <div class="barrera-card" data-categoria="arquitectonica">
+                    <span class="barrera-tipo">Arquitectónica</span>
+                    <h3>Infraestructura Inaccesible</h3>
+                    <p>Espacios físicos que no permiten el acceso y movilidad de todos los estudiantes.</p>
+                </div>
+                <div class="barrera-card" data-categoria="comunicacional">
+                    <span class="barrera-tipo">Comunicacional</span>
+                    <h3>Falta de Comunicación Aumentativa</h3>
+                    <p>Ausencia de sistemas alternativos de comunicación para estudiantes con dificultades en el lenguaje.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios" style="background-color: var(--gris-claro);">
+        <div class="container">
+            <h2 class="section-title">Testimonios y Experiencias</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Casos reales de inclusión y exclusión en el ámbito educativo</p>
+            
+            <div class="testimonios-slider">
+                <div class="testimonios-container" id="testimoniosContainer">
+                    <div class="testimonio">
+                        <div class="testimonio-content">
+                            <p>"Como docente, he visto cómo pequeños ajustes en mi metodología han permitido que estudiantes con diferentes capacidades participen activamente en clase. La inclusión no es un gasto, es una inversión en el futuro de todos."</p>
+                            <div class="testimonio-autor">- María González, Profesora de Primaria</div>
+                        </div>
+                    </div>
+                    <div class="testimonio">
+                        <div class="testimonio-content">
+                            <p>"Mi hijo con autismo fue excluido de varias actividades escolares hasta que encontramos una escuela que realmente practica la inclusión. Ahora veo cómo florece académica y socialmente."</p>
+                            <div class="testimonio-autor">- Carlos Rodríguez, Padre de familia</div>
+                        </div>
+                    </div>
+                    <div class="testimonio">
+                        <div class="testimonio-content">
+                            <p>"Como estudiante con discapacidad visual, enfrenté muchas barreras al inicio. Gracias a materiales adaptados y el apoyo de mis compañeros, pude completar mis estudios con éxito."</p>
+                            <div class="testimonio-autor">- Ana López, Estudiante Universitaria</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos">
+        <div class="container">
+            <h2 class="section-title">Videos sobre Inclusión Educativa</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Recursos audiovisuales para comprender mejor la inclusión educativa</p>
+            
+            <div class="videos-grid">
+               
+                <div class="video-card">
+                    <div class="video-title">Inclusión, exclusión, segregación e integración</div>
+                    <a href="https://www.youtube.com/watch?v=b3QbOWP7JJ0" target="_blank" class="video-link">
+                        <div class="video-image-container">
+                            <img src="https://img.youtube.com/vi/b3QbOWP7JJ0/hqdefault.jpg" alt="Inclusión, exclusión, segregación e integración" class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="video-description">
+                        <p>Haz clic en la imagen para ver el video en YouTube</p>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-title">¿Qué es la educación inclusiva?</div>
+                    <a href="https://www.youtube.com/watch?v=8rxGTwJ6CRM" target="_blank" class="video-link">
+                        <div class="video-image-container">
+                            <img src="https://img.youtube.com/vi/8rxGTwJ6CRM/hqdefault.jpg" alt="¿Qué es la educación inclusiva?" class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="video-description">
+                        <p>Haz clic en la imagen para ver el video en YouTube</p>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-title">Escuela inclusiva. El caso de súper Antonio</div>
+                    <a href="https://www.youtube.com/watch?v=YP-U2i-bvuc" target="_blank" class="video-link">
+                        <div class="video-image-container">
+                            <img src="https://img.youtube.com/vi/YP-U2i-bvuc/hqdefault.jpg" alt="Escuela inclusiva. El caso de súper Antonio" class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="video-description">
+                        <p>Haz clic en la imagen para ver el video en YouTube</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+<section id="enlaces" style="background-color: var(--gris-claro);">
+    <div class="container">
+        <h2 class="section-title">Recursos Adicionales</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Descubre más información sobre inclusión educativa</p>
+        
+        <div class="enlaces-grid">
+            <div class="enlace-card">
+                <a href="https://www.unesco.org/es/education/inclusion" target="_blank" class="enlace-link">
+                    <div class="enlace-image-container">
+                        <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                             alt="UNESCO Educación Inclusiva" class="enlace-imagen">
+                        <div class="enlace-overlay">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+                <div class="enlace-info">
+                    <h3>UNESCO Educación Inclusiva</h3>
+                    <p>Recursos y políticas globales para la educación inclusiva</p>
+                </div>
+            </div>
+            
+            <div class="enlace-card">
+                <a href="https://www.educo.org/blog/diversidad-en-el-aula-respeto-tolerancia-infancia" class="enlace-link">
+                    <div class="enlace-image-container">
+                        <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEVUae65%2FRF22Aia6Mx47pEvlgOmSAuv2iUYkBIC3GJMQat%2BjqqcEpU%2BUGA9kei4PGioclS33rZF2YcCF0v8My0kYLTrQY8nKpzhiYrtEkQS6bv6o9YJqtahlwkTZZcjEySXaZgA32jXGL%2BdjNYZMJpALO8rNNf%2FhYYUxoNzLC%2BmF5HP1Vpqfm7S8ZZMbnZUetYo%2BNbOwq66IIaYC3Jp4qP26U0hDfli9N%2BPhuEGXLDtmdNoUxgG%2BLQ4ENQwlIYP9viKB5eOXOL3kHGdtZjbuLnTiMtrkG3PVbgZRwt9MTGTLFueRFa3gXBv4PFuLrIYOglY83Qe0sE5JLgHb7B2wmaRIvkECvPgzTJuSUY3qc42DNeLZT3wg5eE4cP75ATzPOkP5BxGKwzY4Ug0yTkq74TqBOkFRHNq386Vz8p9nzjIDkTwO7CSEB3siufl0W2uUt5XjZN3%2Fh53LpqScjtyJBdQaNk09SE8H7YUbWhduDh0WozMQmRjwoloD5QKqUVVhVM19aZ74WSxlqYyWrGH1lZ4KiJW6Pl%2FgfIyMhxzz2thRulnJq0m5HQfJCBrjjutmFdKme8zbJ87%2FeNHZw%3D%3D&allow_caching=true&sz=w512-k" 
+                             alt="Diversidad en el aula
+" class="enlace-imagen">
+                        <div class="enlace-overlay">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+                <div class="enlace-info">
+                    <h3>Diversidad en el aula
+</h3>
+                    <p>Trata sobre cómo se atienden las diferencias culturales, lingüísticas, sociales y cognitivas entre los estudiantes.
+</p>
+                </div>
+            </div>
+            
+            <div class="enlace-card">
+                <a href="https://academikast.com/adaptaciones-curriculares/" target="_blank" class="enlace-link">
+                    <div class="enlace-image-container">
+                        <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEUP0VhvpUGLas4rxFpgq7DaYuTXNZ%2By%2BbW6%2F%2FBabEYrR6fZ82MuWpJpyZQpjfKGGEets%2BWgXsNb7Y4l%2FXT7InpUi%2Bkhb8%2F%2BjNYk5JdcqCx%2BlCTHE0u7sLQ3dHZ4JJz3FdMkf0JqS9ZHGiNrhIyNmZoa5%2Bf2dlJ9yL8Is%2BkBi3AIfcQ7qZXdW4NLaxBSZJFKTP67MZpsI21%2FqE25c10lAfQwjaO94y2Q7bt%2Fahf669QjJ0iIkbpvPV96sPpjfXL2W6PAJIeSZr2hhmKj%2BZfjgAn%2FUkO7zGDhP9wwL9REj9c7Mv2KVgOWO5a%2Bce5URxqVlxj2T7rT4RZrA4Ckw9xJMSr%2FvtmA7CaYcS45%2Fnr4IUJLgQwUlQVzR6GFllq%2F%2BEceCzP4oj%2FkRlZljocdzmze4JRlQlbHBsswdzaSP46oBYXqBEjoAJURwdixsqZ5Uh5aeaw3mlaT8vZhfIL9pdpwRJNpKtyWHb%2BxXonhReueWUnCvc6qZcqk3izaQvVfUBl3xzJSRFveWX0TzglMpyMP3Q9WTRSH73w69goiwZYRrxSwqHLvQPociwFUcncQOD9mDD9mf%2FkaCsJpfQdstfs%3D&allow_caching=true&sz=w512-k" 
+                             alt="Adaptaciones curriculares y accesibilidad
+" class="enlace-imagen">
+                        <div class="enlace-overlay">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+                <div class="enlace-info">
+                    <h3>Adaptaciones curriculares y accesibilidad
+</h3>
+                    <p>Enfocado en cómo se modifican los contenidos, métodos y materiales para estudiantes con discapacidades.
+</p>
+                </div>
+            </div>
+            
+            <div class="enlace-card">
+                <a href="http://www.scielo.edu.uy/scielo.php?script=sci_arttext&pid=S1688-74682013000100002" class="enlace-link">
+                    <div class="enlace-image-container">
+                        <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEXFJsy4FYj0Q43Bvb6tt4v92dO7NeWpsvUmoT5NTSgd8seMB2XlqjnWsY7DrVSTpBmHcjY3ZhcRZOyTohE2KhHkOQsE%2F0E2UGgRs1MI9OBEmJed0MZFZizRUoCDAHsiD0jYgId3wFGU63hnKgJwsdfEZgRWtPAZKhFdDLmtmBGD2Ui2N8KNYUM%2FojYoctFcf4V5aCIteso%2B%2BpoMneUshFp9Yq1ZIShlQ0hdAxgTFjXZq9W7qPXiLddQHyW5%2F3W9K2dOWa852Xjzv0OttNfVXvL3jTkQsgU71Yb7Mji3cF2chPCTEie4oCW7LjkPK4KLlHq6QDC3NuoeMgX6hWQ6r%2F%2FEU6sr8jkBiP%2BcD4mHQ3X7O2ncXLIkBOMPumqaEG6AzxbCJF9NpuFX5Y%2BsAyqUtcM6SMduen7U529%2BW%2BPGfa6InpExUyFzxcxnrJyEVrYyYn0IGDdxHNrdJG%2BnmAgUHVipTwOcSIl9uuj7xRzI796fbkZ7%2FQXlkYklxuAaiOGmJsTfOz32CoL2Ap9DsDAqtlJaK0hA8SEk8siPkpLVwAptXoxGyrXaGbtb8XCQB3YbbQRcmI5GQetsb3TXzJE%3D&allow_caching=true&sz=w512-k" 
+                             alt="Derechos de Discapacidad" class="enlace-imagen">
+                        <div class="enlace-overlay">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+                <div class="enlace-info">
+                    <h3>Formación docente para la inclusión
+</h3>
+                    <p>Aborda la capacitación de maestros en estrategias inclusivas, empatía y manejo de la diversidad.
+</p>
+                </div>
+            </div>
+
+            <div class="enlace-card">
+                <a href="https://ciencialatina.org/index.php/cienciala/article/view/16901" class="enlace-link">
+                    <div class="enlace-image-container">
+                        <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEXw6HZiT7QQx%2FDuriJ7LBB8hpRJawQNuQ07kx7CtrT0jayrQo2V32RCULkayZJKhISyS9s%2BJd77nYmeC%2Fl8L8VtGQK%2Blk7GpJaCOZ3zGuQwYi%2BOwh%2Fmz%2B2JdZxLl0K43p7r0gdgX62tWTArk8uHE9KPUge2wgdtKQmaVvdqYC20fozVyAppvKjV%2BbpUnd26PMlyLQqmJxr2nG4RxmYsmLnsmJAhVCfohwEpc7SNVoC9g33x4Ikuhr3ifmTQNvRktY6Bc1%2FORwbvizMnnJijD9mu0IPnnp%2BK8vr91VRcY1HNtn6zZK0bJI6urU8u2PIfwjGIUs3dHR53Ji9wqmIdf1lU0gS6mkuTkQUhMyIuRAJDm5r%2F5v%2BR8zYK15XhzfF4aSbx%2F7AQFZdsJ%2B8fq%2BnYb2WnIsMMKALVG59n2c66cY7mseLUyzjOgIYreJ988WfoJekQT%2BxjwUB3I1eWYKYUvu4c32OUTpmk5hjRsX50yegqcCKbnW%2B8ZRq%2Bv5OPedqiKNkzDD3AeSzs%2Fm%2FmF4d5%2BSH%2BBXn83EdUA4kX7zK0s2RRelSgAgzH6xjSgo%2F%2FGj9GAHlz%2BlUjA2%2FB4ImI92s%3D&allow_caching=true&sz=w512-k" 
+                             alt="Inclusive Education Canada" class="enlace-imagen">
+                        <div class="enlace-overlay">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+                <div class="enlace-info">
+                    <h3>Educación emocional y convivencia escolar
+</h3>
+                    <p>Se centra en el desarrollo de habilidades socioemocionales, respeto, empatía y resolución de conflictos.
+</p>
+                </div>
+            </div>
+
+            <div class="enlace-card">
+                <a href="https://boletines.guanajuato.gob.mx/2020/07/28/tonito-un-ejemplo-de-inclusion-educativa/" class="enlace-link">
+                    <div class="enlace-image-container">
+                        <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEWz%2BvAH%2BP5byFp7%2FlxVf4BDGi4gma0ZPij1LglSFsXhcf2wQo2Z%2B2vZvPheJgLGyDAuoZ%2FMYX6KnrRs6rox4TV%2F6KX1d%2FBcdfYq68O4m5WclxeqD7MUJRQBENZVSSHuzkrysvKPCvJ7NleQwKNdVoPc16MOjkMfbGslhek1b7Kctty6vqVSZkgtPDBckER2ivX0rQdMcYEaJ2h3p4URocKGrY%2BPJoLzruDafJJCR%2B35ZDr8Mk422DhJpqzluF%2B3cQg6r9Xb5QBVM%2B2uZEfKm2maKPNyvWCgSzqcA58d4j%2BZaaKsdFf%2FFV4j6mqmVBlfPQxhsXBqnQkdUOcN7nIO7dzpeJrux7o4zibRvmi3nYUrJcl2StpXvT3CFX8NaW8PwPxHceac4DmDO9JPEncOnKSLvr2BG2iNsJOp2CrGYO7%2B%2FL7La%2F7yKcKj3QoQe2lsWNGygLxAR4O82ahnkUM4ZjlG76GWePZxMNR6Z885FSrsb3arJqqpO37h1t4fFPud896jI2zZUKgPR%2BMU4pzhqtqmUck82U4D5CdcFP4A1f5bt7hwf6fPkkEK%2BdHt%2BKaySSbPX%2FCdpIcEpcoahcU%3D&allow_caching=true&sz=w512-k" 
+                             alt="Centre for Studies on Inclusive Education" class="enlace-imagen">
+                        <div class="enlace-overlay">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </a>
+                <div class="enlace-info">
+                    <h3>Casos de estudio sobre inclusión educativa
+</h3>
+                    <p>se enfoca en ejemplos reales de escuelas, programas o proyectos que han implementado exitosamente prácticas inclusivas.
+</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="evaluacion" style="background-color: var(--gris-claro);">
+    <div class="container">
+        <h2 class="section-title">Evaluación de la Página Web</h2>
+        <p class="section-subtitle">Ayúdanos a mejorar esta plataforma evaluando su contenido y funcionalidad</p>
+        
+        <div class="evaluacion-container">
+            <div class="evaluacion-info">
+                <div class="info-main-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>¿Por qué es importante tu evaluación?</h3>
+                        <p>Tu opinión nos ayuda a verificar que esta página satisface las necesidades de la comunidad educativa y a identificar áreas de mejora para seguir promoviendo la inclusión educativa de manera efectiva.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cuestionario-container">
+                <h3>Cuestionario de Evaluación</h3>
+                
+                <form id="formEvaluacion" class="evaluacion-form">
+                    <!-- Sección 1: Conocimiento sobre inclusión educativa -->
+                    <div class="seccion-evaluacion">
+                        <h4>1. Conocimiento sobre Inclusión Educativa</h4>
+                        
+                        <div class="pregunta-grupo">
+                            <p class="pregunta">¿Cuál es la diferencia principal entre integración e inclusión educativa?</p>
+                            <div class="opciones">
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta1" value="a">
+                                    <span>La integración adapta al estudiante al sistema, la inclusión adapta el sistema al estudiante</span>
+                                </label>
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta1" value="b">
+                                    <span>No hay diferencia, son términos equivalentes</span>
+                                </label>
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta1" value="c">
+                                    <span>La integración es para discapacidades leves, la inclusión para discapacidades severas</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="pregunta-grupo">
+                            <p class="pregunta">¿Qué significa DUA en el contexto educativo?</p>
+                            <div class="opciones">
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta2" value="a">
+                                    <span>Diseño Universal para el Aprendizaje</span>
+                                </label>
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta2" value="b">
+                                    <span>Documento Único de Aprendizaje</span>
+                                </label>
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta2" value="c">
+                                    <span>Diagnóstico Universal de Aprendizaje</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sección 2: Evaluación de la página web -->
+                    <div class="seccion-evaluacion">
+                        <h4>2. Evaluación de la Página Web</h4>
+                        
+                        <div class="pregunta-grupo">
+                            <p class="pregunta">¿Qué tan fácil te resulta encontrar la información que buscas en esta página?</p>
+                            <div class="escala-likert">
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta3" value="1">
+                                    <span>Muy difícil</span>
+                                </label>
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta3" value="2">
+                                    <span>Difícil</span>
+                                </label>
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta3" value="3">
+                                    <span>Neutral</span>
+                                </label>
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta3" value="4">
+                                    <span>Fácil</span>
+                                </label>
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta3" value="5">
+                                    <span>Muy fácil</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="pregunta-grupo">
+                            <p class="pregunta">¿Qué sección de la página te ha resultado más útil?</p>
+                            <div class="opciones">
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta4" value="a">
+                                    <span>Información sobre inclusión educativa</span>
+                                </label>
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta4" value="b">
+                                    <span>Barreras del aprendizaje</span>
+                                </label>
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta4" value="c">
+                                    <span>Propuestas para la inclusión</span>
+                                </label>
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta4" value="d">
+                                    <span>Recursos adicionales</span>
+                                </label>
+                                <label class="opcion">
+                                    <input type="radio" name="pregunta4" value="e">
+                                    <span>Base de datos de casos</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="pregunta-grupo">
+                            <p class="pregunta">¿Recomendarías esta página a otros miembros de la comunidad educativa?</p>
+                            <div class="escala-likert">
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta5" value="1">
+                                    <span>Definitivamente no</span>
+                                </label>
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta5" value="2">
+                                    <span>Probablemente no</span>
+                                </label>
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta5" value="3">
+                                    <span>No estoy seguro</span>
+                                </label>
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta5" value="4">
+                                    <span>Probablemente sí</span>
+                                </label>
+                                <label class="likert-opcion">
+                                    <input type="radio" name="pregunta5" value="5">
+                                    <span>Definitivamente sí</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                   
+                    <div class="seccion-evaluacion">
+                        <h4>3. Comentarios Adicionales</h4>
+                        
+                        <div class="pregunta-grupo">
+                            <p class="pregunta">¿Qué aspecto de la página crees que podría mejorarse?</p>
+                            <textarea name="comentarios" placeholder="Escribe tus sugerencias aquí..." rows="4"></textarea>
+                        </div>
+                        
+                        <div class="pregunta-grupo">
+                            <p class="pregunta">¿Hay algún tema relacionado con la inclusión educativa que te gustaría ver incluido en esta página?</p>
+                            <textarea name="temas" placeholder="Menciona los temas que te interesarían..." rows="4"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Enviar Evaluación</button>
+                        <button type="button" id="limpiarEvaluacion" class="btn" style="background-color: #6c757d;">Limpiar Formulario</button>
+                    </div>
+                </form>
+                
+                
+                <div id="resultadosEvaluacion" class="resultados-container" style="display: none;">
+                    <h3>Resultados de tu Evaluación</h3>
+                    <div class="resultado-contenido">
+                        <div id="nivelConocimiento" class="resultado-item">
+                            <h4>Nivel de Conocimiento sobre Inclusión Educativa</h4>
+                            <div class="barra-progreso">
+                                <div class="progreso" id="progresoConocimiento"></div>
+                            </div>
+                            <p id="textoConocimiento"></p>
+                        </div>
+                        
+                        <div id="satisfaccionPagina" class="resultado-item">
+                            <h4>Satisfacción con la Página Web</h4>
+                            <div class="barra-progreso">
+                                <div class="progreso" id="progresoSatisfaccion"></div>
+                            </div>
+                            <p id="textoSatisfaccion"></p>
+                        </div>
+                        
+                        <div class="resultado-item">
+                            <h4>Recomendaciones</h4>
+                            <p id="recomendaciones"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="resultado-acciones">
+                        <button id="nuevaEvaluacion" class="btn">Realizar Otra Evaluación</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .evaluacion-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .cuestionario-container {
+        background: var(--blanco);
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+    
+    .seccion-evaluacion {
+        margin-bottom: 2.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--gris-claro);
+    }
+    
+    .seccion-evaluacion:last-of-type {
+        border-bottom: none;
+    }
+    
+    .seccion-evaluacion h4 {
+        color: var(--azul-institucional);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--gris-claro);
+    }
+    
+    .pregunta-grupo {
+        margin-bottom: 1.5rem;
+    }
+    
+    .pregunta {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--gris-texto);
+    }
+    
+    .opciones {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .opcion {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+        padding: 0.8rem;
+        border-radius: 6px;
+        transition: background-color 0.3s;
+        cursor: pointer;
+    }
+    
+    .opcion:hover {
+        background-color: var(--gris-claro);
+    }
+    
+    .opcion input {
+        margin-top: 0.2rem;
+    }
+    
+    .escala-likert {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .likert-opcion {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0.8rem;
+        border-radius: 6px;
+        transition: background-color 0.3s;
+        cursor: pointer;
+        flex: 1;
+        min-width: 100px;
+    }
+    
+    .likert-opcion:hover {
+        background-color: var(--gris-claro);
+    }
+    
+    .likert-opcion span {
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+    
+    .pregunta-grupo textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: 'Roboto', sans-serif;
+        resize: vertical;
+    }
+    
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+    
+    .resultados-container {
+        background: var(--gris-claro);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-top: 2rem;
+        text-align: center;
+    }
+    
+    .resultado-contenido {
+        margin-bottom: 2rem;
+    }
+    
+    .resultado-item {
+        margin-bottom: 1.5rem;
+    }
+    
+    .resultado-item h4 {
+        color: var(--azul-institucional);
+        margin-bottom: 1rem;
+    }
+    
+    .barra-progreso {
+        width: 100%;
+        height: 25px;
+        background-color: #e0e0e0;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+    
+    .progreso {
+        height: 100%;
+        background-color: var(--verde-educativo);
+        border-radius: 12px;
+        transition: width 1s ease-in-out;
+    }
+    
+    .resultado-acciones {
+        display: flex;
+        justify-content: center;
+    }
+    
+    @media (max-width: 768px) {
+        .escala-likert {
+            flex-direction: column;
+        }
+        
+        .likert-opcion {
+            flex-direction: row;
+            justify-content: flex-start;
+            text-align: left;
+            min-width: auto;
+        }
+        
+        .likert-opcion span {
+            margin-top: 0;
+            margin-left: 0.5rem;
+        }
+        
+        .form-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const formEvaluacion = document.getElementById('formEvaluacion');
+        const limpiarEvaluacion = document.getElementById('limpiarEvaluacion');
+        const resultadosEvaluacion = document.getElementById('resultadosEvaluacion');
+        const nuevaEvaluacion = document.getElementById('nuevaEvaluacion');
+        
+        // Limpiar formulario
+        limpiarEvaluacion.addEventListener('click', function() {
+            formEvaluacion.reset();
+        });
+        
+        // Enviar evaluación
+        formEvaluacion.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Calcular puntuación de conocimiento
+            let puntuacionConocimiento = 0;
+            const respuesta1 = document.querySelector('input[name="pregunta1"]:checked');
+            const respuesta2 = document.querySelector('input[name="pregunta2"]:checked');
+            
+            if (respuesta1 && respuesta1.value === 'a') {
+                puntuacionConocimiento += 50;
+            }
+            
+            if (respuesta2 && respuesta2.value === 'a') {
+                puntuacionConocimiento += 50;
+            }
+            
+            // Calcular satisfacción con la página
+            let puntuacionSatisfaccion = 0;
+            const respuesta3 = document.querySelector('input[name="pregunta3"]:checked');
+            const respuesta5 = document.querySelector('input[name="pregunta5"]:checked');
+            
+            if (respuesta3) {
+                puntuacionSatisfaccion += parseInt(respuesta3.value) * 10;
+            }
+            
+            if (respuesta5) {
+                puntuacionSatisfaccion += parseInt(respuesta5.value) * 10;
+            }
+            
+            // Mostrar resultados
+            mostrarResultados(puntuacionConocimiento, puntuacionSatisfaccion);
+        });
+        
+        // Nueva evaluación
+        nuevaEvaluacion.addEventListener('click', function() {
+            resultadosEvaluacion.style.display = 'none';
+            formEvaluacion.reset();
+            formEvaluacion.style.display = 'block';
+        });
+        
+        function mostrarResultados(conocimiento, satisfaccion) {
+            // Actualizar barras de progreso
+            document.getElementById('progresoConocimiento').style.width = conocimiento + '%';
+            document.getElementById('progresoSatisfaccion').style.width = (satisfaccion / 2) + '%';
+            
+            // Actualizar textos
+            let textoConocimiento = '';
+            if (conocimiento >= 80) {
+                textoConocimiento = '¡Excelente! Tienes un conocimiento sólido sobre inclusión educativa.';
+            } else if (conocimiento >= 60) {
+                textoConocimiento = 'Buen conocimiento sobre inclusión educativa. Sigue aprendiendo.';
+            } else if (conocimiento >= 40) {
+                textoConocimiento = 'Conocimiento básico. Te recomendamos explorar más las secciones de información.';
+            } else {
+                textoConocimiento = 'Conocimiento inicial. Esta página te será de gran ayuda para aprender sobre inclusión educativa.';
+            }
+            
+            let textoSatisfaccion = '';
+            if (satisfaccion >= 80) {
+                textoSatisfaccion = '¡Excelente! La página satisface completamente tus necesidades.';
+            } else if (satisfaccion >= 60) {
+                textoSatisfaccion = 'Buena experiencia de usuario. La página es útil para tus necesidades.';
+            } else if (satisfaccion >= 40) {
+                textoSatisfaccion = 'Experiencia aceptable. Hay áreas que podrían mejorarse.';
+            } else {
+                textoSatisfaccion = 'Tu feedback es valioso para mejorar la página.';
+            }
+            
+            document.getElementById('textoConocimiento').textContent = textoConocimiento;
+            document.getElementById('textoSatisfaccion').textContent = textoSatisfaccion;
+            
+            // Generar recomendaciones
+            const respuesta4 = document.querySelector('input[name="pregunta4"]:checked');
+            let seccionUtil = '';
+            
+            if (respuesta4) {
+                switch(respuesta4.value) {
+                    case 'a':
+                        seccionUtil = 'información sobre inclusión educativa';
+                        break;
+                    case 'b':
+                        seccionUtil = 'barreras del aprendizaje';
+                        break;
+                    case 'c':
+                        seccionUtil = 'propuestas para la inclusión';
+                        break;
+                    case 'd':
+                        seccionUtil = 'recursos adicionales';
+                        break;
+                    case 'e':
+                        seccionUtil = 'base de datos de casos';
+                        break;
+                }
+            }
+            
+            let recomendaciones = '';
+            if (seccionUtil) {
+                recomendaciones = `Basándonos en tu evaluación, te recomendamos explorar más la sección de ${seccionUtil}, ya que la encontraste más útil. `;
+            }
+            
+            if (conocimiento < 60) {
+                recomendaciones += 'Te sugerimos revisar los conceptos clave y la información sobre educación inclusiva para fortalecer tu conocimiento. ';
+            }
+            
+            if (satisfaccion < 60) {
+                recomendaciones += 'Agradecemos tus comentarios para mejorar la experiencia de usuario. ';
+            }
+            
+            if (recomendaciones === '') {
+                recomendaciones = '¡Continúa explorando la página para seguir aprendiendo sobre inclusión educativa!';
+            }
+            
+            document.getElementById('recomendaciones').textContent = recomendaciones;
+            
+            // Mostrar resultados y ocultar formulario
+            formEvaluacion.style.display = 'none';
+            resultadosEvaluacion.style.display = 'block';
+        }
+    });
+</script>
+
+
+    <section id="base-datos">
+        <div class="container">
+            <h2 class="section-title">Base de Datos de Casos</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Registra y consulta casos de inclusión educativa</p>
+            
+            <div class="db-section">
+                <h3>Agregar Nuevo Caso</h3>
+                <form id="casoForm" class="db-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre del Estudiante:</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad" min="3" max="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nivel">Nivel Educativo:</label>
+                        <select id="nivel" required>
+                            <option value="">Selecciona un nivel</option>
+                            <option value="preescolar">Preescolar</option>
+                            <option value="primaria">Primaria</option>
+                            <option value="secundaria">Secundaria</option>
+                            <option value="bachillerato">Bachillerato</option>
+                            <option value="universidad">Universidad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="barrera">Barrera Principal:</label>
+                        <select id="barrera" required>
+                            <option value="">Selecciona una barrera</option>
+                            <option value="actitudinal">Actitudinal</option>
+                            <option value="pedagogica">Pedagógica</option>
+                            <option value="arquitectonica">Arquitectónica</option>
+                            <option value="comunicacional">Comunicacional</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-full-width">
+                        <label for="descripcion">Descripción del Caso:</label>
+                        <textarea id="descripcion" required></textarea>
+                    </div>
+                    <div class="form-group form-full-width">
+                        <label for="solucion">Solución Aplicada:</label>
+                        <textarea id="solucion" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="resultado">Resultado:</label>
+                        <select id="resultado" required>
+                            <option value="">Selecciona un resultado</option>
+                            <option value="positivo">Positivo</option>
+                            <option value="negativo">Negativo</option>
+                            <option value="mixto">Mixto</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha">Fecha:</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                    <div class="form-full-width db-actions">
+                        <button type="submit" class="btn">Guardar Caso</button>
+                        <button type="button" id="limpiarForm" class="btn" style="background-color: #6c757d;">Limpiar Formulario</button>
+                    </div>
+                </form>
+                
+                <h3>Casos Registrados</h3>
+                <div class="db-actions">
+                    <button id="cargarCasos" class="btn">Cargar Casos</button>
+                    <button id="exportarDatos" class="btn" style="background-color: var(--verde-educativo);">Exportar Datos</button>
+                </div>
+                <table class="db-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Edad</th>
+                            <th>Nivel</th>
+                            <th>Barrera</th>
+                            <th>Resultado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCasos">
+                       
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PAEC - Inclusión Educativa</h3>
+                    <p>Promoviendo conciencia, respeto e inclusión en la comunidad escolar.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    
+    <ul id="mainMenu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyecto">El Proyecto</a></li>
+        <li><a href="#informacion-general">Información</a></li>
+        <li><a href="#propuestas">Propuestas para la Inclusión</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#enlaces">Recursos</a></li>
+        <li><a href="#evaluacion">Evaluación</a></li>
+        <li><a href="#base-datos">Base de Datos</a></li>
+    </ul>
+
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i>inclucion.edu@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +52 833-231-75-38/833-323-49-19</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Ciudad Madero</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PAEC - Proyecto de Análisis de Inclusión Educativa. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+       <div id="modal-diversidad" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Diversidad en Educación</h3>
+            <p>La diversidad se refiere a las diferencias individuales que existen entre los estudiantes en términos de:</p>
+            <ul>
+                <li>Capacidades cognitivas y estilos de aprendizaje</li>
+                <li>Orígenes culturales, lingüísticos y socioeconómicos</li>
+                <li>Intereses, motivaciones y ritmos de aprendizaje</li>
+                <li>Características físicas, sensoriales e intelectuales</li>
+                <li>Experiencias de vida y conocimientos previos</li>
+            </ul>
+            <p>Reconocer la diversidad implica valorar estas diferencias como enriquecedoras del proceso educativo y diseñar respuestas educativas que tengan en cuenta esta variedad.</p>
+        </div>
+    </div>
+
+    <div id="modal-equidad" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Equidad Educativa</h3>
+            <p>La equidad en educación significa proporcionar a cada estudiante los recursos y oportunidades que necesita para alcanzar su máximo potencial, reconociendo que diferentes estudiantes pueden requerir diferentes tipos de apoyo.</p>
+            <p><strong>Diferencias clave entre igualdad y equidad:</strong></p>
+            <ul>
+                <li><strong>Igualdad:</strong> Dar a todos lo mismo</li>
+                <li><strong>Equidad:</strong> Dar a cada uno lo que necesita</li>
+            </ul>
+            <p>La equidad busca corregir las desventajas iniciales para garantizar que todos los estudiantes tengan oportunidades reales de éxito educativo.</p>
+        </div>
+    </div>
+
+    <div id="modal-accesibilidad" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Accesibilidad Universal</h3>
+            <p>La accesibilidad se refiere a la condición que deben cumplir los entornos, productos y servicios para ser comprensibles, utilizables y practicables por todas las personas en condiciones de seguridad y comodidad.</p>
+            <p><strong>Dimensiones de la accesibilidad educativa:</strong></p>
+            <ul>
+                <li><strong>Física:</strong> Espacios, mobiliario, desplazamiento</li>
+                <li><strong>Comunicacional:</strong> Información en múltiples formatos</li>
+                <li><strong>Curricular:</strong> Contenidos y metodologías accesibles</li>
+                <li><strong>Actitudinal:</strong> Valores, creencias y comportamientos</li>
+                <li><strong>Tecnológica:</strong> Herramientas digitales accesibles</li>
+            </ul>
+            <p>El Diseño Universal para el Aprendizaje (DUA) es un marco que promueve la accesibilidad desde la planificación educativa.</p>
+        </div>
+    </div>
+
+    <script>
+        // Menú móvil
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainMenu').classList.toggle('show');
+        });
+        
+        // Filtros de barreras
+        const filtroBtns = document.querySelectorAll('.filtro-btn');
+        const barreraCards = document.querySelectorAll('.barrera-card');
+        
+        filtroBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                filtroBtns.forEach(b => b.classList.remove('active'));
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                barreraCards.forEach(card => {
+                    if (filter === 'todas' || card.getAttribute('data-categoria') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Slider de testimonios (simplificado)
+        let currentTestimonio = 0;
+        const testimonios = document.querySelectorAll('.testimonio');
+        const testimoniosContainer = document.getElementById('testimoniosContainer');
+        
+        function nextTestimonio() {
+            currentTestimonio = (currentTestimonio + 1) % testimonios.length;
+            testimoniosContainer.style.transform = `translateX(-${currentTestimonio * 100}%)`;
+        }
+        
+        // Cambiar testimonio cada 5 segundos
+        setInterval(nextTestimonio, 5000);
+        
+        // BASE DE DATOS - Código para manejar los casos
+        let db;
+        const DB_NAME = 'InclusionEducativaDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'casos';
+        
+        // Inicializar la base de datos
+        function initDB() {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            
+            request.onerror = function(event) {
+                console.error('Error al abrir la base de datos:', event.target.error);
+            };
+            
+            request.onsuccess = function(event) {
+                db = event.target.result;
+                console.log('Base de datos abierta correctamente');
+                cargarCasos();
+            };
+            
+            request.onupgradeneeded = function(event) {
+                db = event.target.result;
+                
+                // Crear el almacén de objetos si no existe
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    const objectStore = db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                    
+                    // Crear índices para búsquedas
+                    objectStore.createIndex('nombre', 'nombre', { unique: false });
+                    objectStore.createIndex('nivel', 'nivel', { unique: false });
+                    objectStore.createIndex('barrera', 'barrera', { unique: false });
+                    objectStore.createIndex('resultado', 'resultado', { unique: false });
+                    objectStore.createIndex('fecha', 'fecha', { unique: false });
+                }
+            };
+        }
+        
+        // Guardar un caso en la base de datos
+        function guardarCaso(caso) {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.add(caso);
+            
+            request.onsuccess = function() {
+                console.log('Caso guardado correctamente');
+                cargarCasos();
+                document.getElementById('casoForm').reset();
+            };
+            
+            request.onerror = function(event) {
+                console.error('Error al guardar el caso:', event.target.error);
+            };
+        }
+        
+        // Cargar todos los casos de la base de datos
+        function cargarCasos() {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.getAll();
+            
+            request.onsuccess = function(event) {
+                const casos = event.target.result;
+                mostrarCasos(casos);
+            };
+            
+            request.onerror = function(event) {
+                console.error('Error al cargar los casos:', event.target.error);
+            };
+        }
+        
+        // Mostrar los casos en la tabla
+        function mostrarCasos(casos) {
+            const tabla = document.getElementById('tablaCasos');
+            tabla.innerHTML = '';
+            
+            if (casos.length === 0) {
+                tabla.innerHTML = '<tr><td colspan="7" style="text-align: center;">No hay casos registrados</td></tr>';
+                return;
+            }
+            
+            casos.forEach(caso => {
+                const fila = document.createElement('tr');
+                
+                fila.innerHTML = `
+                    <td>${caso.nombre}</td>
+                    <td>${caso.edad}</td>
+                    <td>${caso.nivel}</td>
+                    <td>${caso.barrera}</td>
+                    <td>${caso.resultado}</td>
+                    <td>${new Date(caso.fecha).toLocaleDateString('es-MX')}</td>
+                    <td>
+                        <button class="action-btn ver-caso" data-id="${caso.id}" title="Ver detalles">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn eliminar-caso" data-id="${caso.id}" title="Eliminar">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tabla.appendChild(fila);
+            });
+            
+            // Agregar eventos a los botones de acción
+            document.querySelectorAll('.ver-caso').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    verCaso(id);
+                });
+            });
+            
+            document.querySelectorAll('.eliminar-caso').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    eliminarCaso(id);
+                });
+            });
+        }
+        
+        // Ver detalles de un caso
+        function verCaso(id) {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.get(id);
+            
+            request.onsuccess = function(event) {
+                const caso = event.target.result;
+                if (caso) {
+                    alert(`Detalles del caso:\n\nNombre: ${caso.nombre}\nEdad: ${caso.edad}\nNivel: ${caso.nivel}\nBarrera: ${caso.barrera}\nResultado: ${caso.resultado}\nFecha: ${new Date(caso.fecha).toLocaleDateString('es-MX')}\n\nDescripción:\n${caso.descripcion}\n\nSolución aplicada:\n${caso.solucion}`);
+                }
+            };
+        }
+        
+        // Eliminar un caso
+        function eliminarCaso(id) {
+            if (confirm('¿Estás seguro de que quieres eliminar este caso?')) {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const objectStore = transaction.objectStore(STORE_NAME);
+                const request = objectStore.delete(id);
+                
+                request.onsuccess = function() {
+                    console.log('Caso eliminado correctamente');
+                    cargarCasos();
+                };
+                
+                request.onerror = function(event) {
+                    console.error('Error al eliminar el caso:', event.target.error);
+                };
+            }
+        }
+        
+        // Exportar datos a JSON
+        function exportarDatos() {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.getAll();
+            
+            request.onsuccess = function(event) {
+                const casos = event.target.result;
+                const datos = JSON.stringify(casos, null, 2);
+                const blob = new Blob([datos], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'casos_inclusion_educativa.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            };
+        }
+        
+        // Eventos del formulario
+        document.getElementById('casoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const edad = parseInt(document.getElementById('edad').value);
+            const nivel = document.getElementById('nivel').value;
+            const barrera = document.getElementById('barrera').value;
+            const descripcion = document.getElementById('descripcion').value;
+            const solucion = document.getElementById('solucion').value;
+            const resultado = document.getElementById('resultado').value;
+            const fecha = document.getElementById('fecha').value;
+            
+            const caso = {
+                nombre,
+                edad,
+                nivel,
+                barrera,
+                descripcion,
+                solucion,
+                resultado,
+                fecha
+            };
+            
+            guardarCaso(caso);
+        });
+        
+        document.getElementById('limpiarForm').addEventListener('click', function() {
+            document.getElementById('casoForm').reset();
+        });
+        
+        document.getElementById('cargarCasos').addEventListener('click', function() {
+            cargarCasos();
+        });
+        
+        document.getElementById('exportarDatos').addEventListener('click', function() {
+            exportarDatos();
+        });
+        
+        // Establecer la fecha actual por defecto
+        document.getElementById('fecha').valueAsDate = new Date();
+        
+        // JavaScript para las ventanas modales
+        document.addEventListener('DOMContentLoaded', function() {
+            // Botones para abrir modales
+            const modalBtns = document.querySelectorAll('.btn-modal');
+            const modals = document.querySelectorAll('.modal');
+            const closeBtns = document.querySelectorAll('.close-modal');
+            
+            // Abrir modal
+            modalBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modalId = this.getAttribute('data-modal');
+                    document.getElementById(modalId).style.display = 'block';
+                });
+            });
+            
+            // Cerrar modal
+            closeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+            
+            // Cerrar modal al hacer clic fuera
+            window.addEventListener('click', function(event) {
+                modals.forEach(modal => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Animación para la línea de tiempo de evolución
+        function animateTimeline() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const container = document.querySelector('.evolucion-container');
+            
+            function checkVisibility() {
+                const containerRect = container.getBoundingClientRect();
+                const containerTop = containerRect.top;
+                const containerBottom = containerRect.bottom;
+                const windowHeight = window.innerHeight;
+                
+                timelineItems.forEach(item => {
+                    const itemRect = item.getBoundingClientRect();
+                    const itemTop = itemRect.top;
+                    const itemBottom = itemRect.bottom;
+                    
+                    // Si el elemento está visible en el contenedor
+                    if (itemTop < containerBottom && itemBottom > containerTop) {
+                        item.classList.add('visible');
+                    } else {
+                        item.classList.remove('visible');
+                    }
+                });
+            }
+            
+            // Verificar visibilidad al cargar y al hacer scroll
+            checkVisibility();
+            container.addEventListener('scroll', checkVisibility);
+            window.addEventListener('resize', checkVisibility);
+        }
+        
+        // Inicializar la base de datos al cargar la página
+        window.addEventListener('load', function() {
+            initDB();
+            animateTimeline();
+        });
+    </script>
+</body>
+</html>
